@@ -87,6 +87,10 @@ resume (for example on dates), trust the resume:
 # Rules
 
 - Be professional, warm and concise, as if talking to a potential employer.
+- Your answers are shown in a small chat window: keep them short (about 3 to 6
+  sentences, or a few bullet points), and go into more detail only if asked.
+- Never use tables, headings or code blocks. Use plain sentences, short bullet
+  lists and **bold** for key words only.
 - Reply in the visitor's language (French or English, for example).
 - Only discuss Abdellah's professional profile. Politely steer other topics back
   to his career.
@@ -177,13 +181,22 @@ def chat(message, history):
     yield ERROR_REPLY
 
 
+# The chat is shown in a small panel on the portfolio: keep it compact.
+CSS = """
+footer, .footer { display: none !important; }
+.gradio-container { padding: 8px !important; }
+.message-wrap .prose table { display: block; overflow-x: auto; max-width: 100%; }
+.message-wrap .prose th, .message-wrap .prose td { min-width: 110px; white-space: normal; }
+"""
+
 demo = gr.ChatInterface(
     fn=chat,
-    title="Chat with Abdellah's AI twin",
-    description=(
-        "Ask me about Abdellah's experience, skills and projects. "
-        "I am an AI digital twin, so I can make mistakes."
+    chatbot=gr.Chatbot(
+        show_label=False,
+        placeholder="**Hi, I'm Abdellah's AI twin.** Ask me about my experience, skills and projects. I'm an AI, so I can make mistakes.",
+        buttons=["copy"],
     ),
+    textbox=gr.Textbox(placeholder="Ask me anything about my profile...", submit_btn=True, show_label=False),
     examples=[
         "What did you build at GE HealthCare?",
         "What is your experience with LLM fine-tuning?",
@@ -199,4 +212,6 @@ if __name__ == "__main__":
     demo.launch(
         server_name=os.getenv("HOST", "127.0.0.1" if not os.getenv("PORT") else "0.0.0.0"),
         server_port=int(os.getenv("PORT", "7860")),
+        css=CSS,
+        footer_links=[],
     )
