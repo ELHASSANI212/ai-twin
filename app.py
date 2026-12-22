@@ -142,6 +142,10 @@ def chat(message, history):
                     yield answer
         except Exception as error:  # network, rate limit, model unavailable...
             print(f"OpenRouter error with {model}: {error!r}", flush=True)
+            # Account-wide problems (bad key, daily quota used up) affect every
+            # model, so trying the fallbacks would only waste requests.
+            if getattr(error, "status_code", None) == 401 or "per-day" in str(error):
+                break
         if answer:
             return
     yield ERROR_REPLY
