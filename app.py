@@ -1,17 +1,25 @@
 """Digital twin chatbot for Abdellah El Hassani's portfolio.
 
-Runs as a Gradio app (locally or on Render) and answers
-visitors' questions about Abdellah's career using his resume and LinkedIn
-profile. Models are called on Groq's free tier, with OpenRouter's free models
+Runs on Render (or locally) and answers visitors' questions about Abdellah's
+career using his resume and LinkedIn profile. It serves two things:
+- a small JSON API (/api/health, /api/chat) used by the chat built into the
+  portfolio page, and
+- the Gradio chat page at /, for direct visits.
+ Models are called on Groq's free tier, with OpenRouter's free models
 as a last resort (both speak the OpenAI API).
 """
 
+import json
 import os
 import re
 from pathlib import Path
 
 import gradio as gr
+import uvicorn
 from dotenv import load_dotenv
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse, StreamingResponse
 from openai import OpenAI
 from pypdf import PdfReader
 
@@ -205,13 +213,70 @@ demo = gr.ChatInterface(
     fill_height=True,
 )
 
+# ---------------------------------------------------------------------------
+# JSON API for the chat built into the portfolio page
+# ---------------------------------------------------------------------------
+MAX_BODY_BYTES = 60_000
+ALLOWED_ORIGINS = [
+    o.strip()
+    for o in os.getenv("ALLOWED_ORIGINS", "https://elhassani212.github.io").split(",")
+    if o.strip()
+]
+
+api = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+api.add_middleware(
+    CORSMiddleware,
+    allow_origins=ALLOWED_ORIGINS,
+    # Local previews of the portfolio (python -m http.server, etc.)
+    allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?",
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
+
+
+@api.get("/api/health")
+def health():
+    """Cheap call the portfolio uses to wake the server up and check it is ready."""
+    return {"ok": True}
+
+
+@api.post("/api/chat")
+async def api_chat(request: Request):
+    """Stream the answer as newline-delimited JSON: {"text": <answer so far>}."""
+    body = await request.body()
+    if len(body) > MAX_BODY_BYTES:
+        return JSONResponse({"error": "Request too large."}, status_code=413)
+    try:
+        data = json.loads(body or b"{}")
+    except ValueError:
+        return JSONResponse({"error": "Invalid JSON."}, status_code=400)
+    if not isinstance(data, dict):
+        return JSONResponse({"error": "Invalid request."}, status_code=400)
+    message = data.get("message")
+    history = data.get("history")
+    message = message if isinstance(message, str) else ""
+    history = [t for t in history if isinstance(t, dict)] if isinstance(history, list) else []
+
+    def events():
+        for text in chat(message, history):
+            yield json.dumps({"text": text}) + "\n"
+
+    return StreamingResponse(
+        events(),
+        media_type="application/x-ndjson",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
+
+
+# The Gradio chat page stays available at the root URL.
+app = gr.mount_gradio_app(api, demo, path="/", css=CSS, footer_links=[])
+
 if __name__ == "__main__":
     if not backends:
         print("Warning: neither GROQ_API_KEY nor OPENROUTER_API_KEY is set; the bot will only return an error message.", flush=True)
     # Render (and most hosts) give the port in $PORT and need 0.0.0.0.
-    demo.launch(
-        server_name=os.getenv("HOST", "127.0.0.1" if not os.getenv("PORT") else "0.0.0.0"),
-        server_port=int(os.getenv("PORT", "7860")),
-        css=CSS,
-        footer_links=[],
+    uvicorn.run(
+        app,
+        host=os.getenv("HOST", "127.0.0.1" if not os.getenv("PORT") else "0.0.0.0"),
+        port=int(os.getenv("PORT", "7860")),
     )
