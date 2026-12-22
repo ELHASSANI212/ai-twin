@@ -1,0 +1,269 @@
+================================================================================
+                    ABDELLAH EL HASSANI - DETAILED RESUME
+================================================================================
+Last updated: December 2026
+
+AI Engineer - LLMs, RAG, knowledge graphs and agentic AI
+IMT Atlantique engineering graduate (research track)
+
+Email      : elhassani2003abdellah@gmail.com
+LinkedIn   : linkedin.com/in/abdellah-el-hassani-84b918245
+Portfolio  : https://elhassani212.github.io
+GitHub     : https://github.com/ELHASSANI212
+Location   : Versailles, France (78)
+
+Looking for:
+  - A permanent job (CDI) as an AI / GenAI / LLM engineer in France, or
+  - An industrial PhD on LLMs and AI agents (CIFRE in France, or an
+    industrial PhD / research position in China).
+  - Open to working in France or China.
+
+
+--------------------------------------------------------------------------------
+SUMMARY
+--------------------------------------------------------------------------------
+Engineer specialised in large language models. I have built an LLM-based
+diagnostic assistant that is used in practice (GE HealthCare), fine-tuned
+open-source LLMs (LLaMA 3.1 with QLoRA, BERT, BioBERT), and I am building a
+multi-tool AI agent with LangGraph. I also have a solid deep learning and
+data science background (time series, signals, imbalanced data), a co-authored
+poster at NetMob 2025, and the First Prize at Huawei Tech Arena France 2026.
+About 16 months of experience in total across internships and an industrial
+project, in France and in China.
+
+
+--------------------------------------------------------------------------------
+PROFESSIONAL EXPERIENCE
+--------------------------------------------------------------------------------
+
+1) GE HEALTHCARE - Buc, France (R&D site, Yvelines)
+   Final-year internship - Data Scientist, Generative AI
+   April 2026 - October 2026 (6 months)
+
+   Context
+   - Research project on AI-assisted failure diagnosis of MRI systems.
+   - Inputs: machine logs, error codes and technical documentation.
+   - Carried out in successive stages, from classical machine learning to
+     LLM-based systems, with each stage chosen based on the previous results.
+
+   Stage 1 - Log classification
+   - Benchmarked machine learning and deep learning methods to identify the
+     failed component from machine logs.
+   - Fine-tuned BERT for log classification.
+
+   Stage 2 - Retrieval-augmented generation (RAG)
+   - Designed a retrieval-augmented diagnostic assistant.
+   - Hybrid retrieval pipeline: dense search (Sentence Transformers embeddings
+     in ChromaDB) combined with keyword search (BM25).
+   - Local LLM (Qwen2.5-7B served with Ollama) so that internal data stays
+     confidential and never leaves the company.
+
+   Stage 3 - Knowledge graph
+   - Built a knowledge graph of components, error codes and repair
+     procedures.
+   - Used it to ground the LLM's answers and make them explainable and
+     traceable to their sources.
+
+   Results
+   - 82% diagnostic accuracy on component failure detection.
+   - The system is used by the service centre for remote troubleshooting.
+
+   Tools: Python, BERT, Hugging Face, Sentence Transformers, ChromaDB, BM25,
+   Qwen2.5-7B, Ollama, knowledge graphs.
+
+
+2) SHANGHAI ARTIFICIAL INTELLIGENCE RESEARCH INSTITUTE (SAIRI) - Shanghai, China
+   Internship - AI Engineer, LLMs
+   November 2025 - December 2025 (2 months)
+
+   - Fine-tuned LLaMA 3.1 8B with QLoRA (4-bit quantisation) to rewrite
+     AI-generated text in a natural, human style.
+   - Prepared the training data from the HC3 corpus (24k human/AI text
+     pairs): cleaning, filtering and conversion into instruction-tuning
+     examples in the LLaMA Instruct chat format.
+   - Built the supervised fine-tuning (SFT) pipeline with Hugging Face
+     (PEFT, TRL, bitsandbytes): LoRA adapter configuration, memory-efficient
+     4-bit training and checkpoint management.
+   - Note: no final evaluation was run, so no result figures are given.
+
+   Tools: Python, PyTorch, Hugging Face Transformers, PEFT, TRL,
+   bitsandbytes, LoRA / QLoRA.
+
+
+3) IFP ENERGIES NOUVELLES (IFPEN) - Lyon, France
+   Research internship - Deep Learning
+   April 2025 - July 2025 (4 months)
+
+   Context
+   - Transport mode detection from crowdsourced smartphone GPS data for the
+     Geco Air app (eco-driving and carbon footprint estimation).
+   - 10 transport modes, one of the widest sets in the literature.
+
+   Work
+   - Built an end-to-end pipeline: data cleaning, feature computation,
+     interpolation, segmentation into fixed-size trip segments, padding,
+     normalisation, model training and evaluation.
+   - Handled strong class imbalance with under-sampling, over-sampling and
+     SMOTE; stratified train / validation / test split.
+   - Reproduced an efficient state-of-the-art CNN on the public GeoLife
+     dataset (mean F1 of 0.82), then showed that it does not generalise to
+     real-world, uncontrolled data (mean F1 of 0.65 on Geco Air, down to
+     0.40 for subway).
+   - Designed a ResNet-inspired residual CNN with far fewer parameters than
+     LSTM-based approaches.
+   - Designed a hybrid hierarchical classifier: a dedicated deep learning
+     model handles the hardest modes and feeds a feature-based model (speed
+     and acceleration statistics, GIS proximity to rail and bus lines,
+     stops).
+
+   Results
+   - Weighted F1 of 0.96 at the first level of the hierarchy.
+   - F1 rose from 0.40 to 0.69 for subway and from 0.60 to 0.88 for train.
+   - Co-author (2nd of 4) of a poster presented at NetMob 2025 (Paris,
+     October 2025).
+
+   Tools: Python, PyTorch, Scikit-learn, Pandas, NumPy, SMOTE, GIS data.
+
+
+4) INEO DEFENSE, in partnership with IMT Atlantique - Brest, France
+   Industrial project - Deep learning for RF signal compression
+   September 2024 - December 2024 (4 months)
+
+   Context
+   - Deep learning compression of baseband RF signals for communications
+     intelligence (COMINT).
+   - Goal: reduce latency on bandwidth-constrained secure networks between
+     sensors and processing platforms.
+   - Team of 7; I co-led project management.
+
+   Work
+   - Built the dataset from raw IQ recordings: segmentation, STFT
+     spectrograms (2048-point FFT, 50% overlap) and data augmentation with a
+     -7 MHz frequency shift.
+   - Designed and trained a VQ-VAE: convolutional encoder with ResNet
+     residual blocks, learned codebook, transposed-convolution decoder;
+     loss = MSE + quantisation loss.
+
+   Results
+   - Compression rates from 73x to 3,276x with a nearly stable PSNR
+     (21.1 dB down to 20.0 dB).
+   - Benchmarked against JPEG and a convolutional autoencoder. JPEG reached
+     a higher PSNR (about 33-34 dB); the strength of the VQ-VAE is the very
+     wide range of compression rates at an almost constant quality.
+
+   Tools: Python, PyTorch, VQ-VAE, ResNet blocks, STFT, signal processing.
+
+
+--------------------------------------------------------------------------------
+PERSONAL PROJECT
+--------------------------------------------------------------------------------
+
+AI AGENT FOR PHARMACEUTICAL ASSISTANCE (ongoing)
+   - AI agent for French-speaking patients that handles multi-step workflows
+     rather than single question answering.
+   - Tool orchestration with LangGraph:
+       * fine-tuned BioBERT for named entity recognition (drug name
+         extraction, interaction checks);
+       * RAG over drug leaflets.
+   - Focus on reliable orchestration, decision-making and escalation to a
+     human (human-in-the-loop), which is essential for AI in healthcare.
+
+   Tools: LangGraph, BioBERT, Hugging Face, RAG.
+
+
+--------------------------------------------------------------------------------
+PUBLICATION
+--------------------------------------------------------------------------------
+P. Fermé, A. El Hassani, A. Pirayre, G. Sabiron.
+"Evaluating Deep Learning for Transport Mode Detection on Crowdsourced
+Smartphone GPS Data."
+NetMob 2025, Book of Abstracts, pp. 137-138 (poster). Paris, October 2025.
+
+
+--------------------------------------------------------------------------------
+AWARDS
+--------------------------------------------------------------------------------
+FIRST PRIZE - Huawei Tech Arena France 2026 (November 2026)
+   - Future Network track (Data Communication product line), 300+ teams.
+   - Team "PIHTI AI", 4 members.
+   - Project RoomSense: estimating room occupancy from Wi-Fi CSI (channel
+     state information) data only, without cameras.
+   - After the prize, Huawei invited the team to get in touch about
+     internships, apprenticeships and industrial PhD programmes.
+
+
+--------------------------------------------------------------------------------
+TEACHING
+--------------------------------------------------------------------------------
+Private tutoring in mathematics and computer science for students in French
+preparatory classes (CPGE).
+
+
+--------------------------------------------------------------------------------
+EDUCATION
+--------------------------------------------------------------------------------
+
+IMT ATLANTIQUE - Brest, France                                    2023 - 2026
+   Master of Engineering (Diplôme d'ingénieur), research track
+   Courses: Advanced Machine Learning, Efficient Deep Learning, Machine
+   Learning, Deep Learning, NLP, Large Language Models, Heterogeneous Data
+   and Knowledge Processing, Computer Vision, Diffusion Models, Stochastic
+   Models, Numerical Methods, Parallel Computing.
+
+UNIVERSITY OF MICHIGAN - SHANGHAI JIAO TONG UNIVERSITY JOINT INSTITUTE
+Shanghai, China                                                   2025 - 2026
+   Exchange programme
+   Courses: Optimization for Machine Learning, Distributed Machine Learning
+   Systems, Computational Methods for Statistics and Data Science.
+
+CLASSES PREPARATOIRES AUX GRANDES ECOLES (CPGE) - Agadir, Morocco 2021 - 2023
+   MPSI then MP*
+   Intensive two-year programme in mathematics and physics preparing for
+   the French engineering school entrance exams.
+
+
+--------------------------------------------------------------------------------
+SKILLS
+--------------------------------------------------------------------------------
+LLMs & NLP         : Hugging Face Transformers, fine-tuning (LoRA, QLoRA,
+                     PEFT, TRL, SFT), BERT, BioBERT, RAG, embeddings, NER,
+                     Ollama, prompt engineering
+Agentic AI         : LangChain, LangGraph, tool orchestration, MCP (Model
+                     Context Protocol), human-in-the-loop
+Knowledge &
+retrieval          : knowledge graphs, hybrid search (dense + BM25),
+                     ChromaDB, Sentence Transformers
+Machine learning   : PyTorch, TensorFlow, Scikit-learn, Pandas, NumPy,
+                     feature engineering, classification, time series,
+                     imbalanced data (SMOTE), model evaluation (F1,
+                     precision, recall)
+Deep learning &
+signal             : CNNs and residual blocks (ResNet), VQ-VAE, STFT
+                     spectrograms, PSNR / MSE metrics, computer vision and
+                     diffusion models (coursework)
+Programming & tools: Python, SQL, R, Java, Git, LaTeX, Streamlit, Gradio,
+                     AWS (EC2, S3, Athena, SageMaker, Bedrock)
+Web                : static site built and deployed on GitHub Pages
+                     (portfolio)
+
+Certifications     : Hugging Face - LLM Fundamentals
+                     Hugging Face - AI Agents Fundamentals
+                     Anthropic - Claude Code in Action
+
+Languages          : French (fluent)
+                     English (fluent - IELTS Academic)
+                     Arabic (native)
+
+
+--------------------------------------------------------------------------------
+KEY NUMBERS
+--------------------------------------------------------------------------------
+  82%          diagnostic accuracy, RAG assistant at GE HealthCare
+  0.96         weighted F1, transport mode detection at IFPEN
+  10           transport modes covered at IFPEN
+  24k          human/AI text pairs (HC3) used for fine-tuning at SAIRI
+  8B           parameters, LLaMA 3.1 model fine-tuned with QLoRA
+  73x-3,276x   compression range of the VQ-VAE at INEO Defense
+  300+         teams at Huawei Tech Arena France 2026 (First Prize)
+  2nd of 4     author position on the NetMob 2025 poster
+================================================================================
