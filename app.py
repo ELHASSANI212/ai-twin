@@ -18,6 +18,14 @@ load_dotenv(override=True)
 HERE = Path(__file__).parent
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 MODEL_NAME = os.getenv("MODEL_NAME", "nvidia/nemotron-3-ultra-550b-a55b:free")
+# Free models are often busy: if one fails, the next one is tried.
+FALLBACK_MODELS = [
+    m.strip()
+    for m in os.getenv(
+        "FALLBACK_MODELS", "google/gemma-4-31b-it:free,z-ai/glm-5.3:free"
+    ).split(",")
+    if m.strip()
+]
 
 # Limits that protect the free OpenRouter quota from long or abusive chats.
 MAX_MESSAGE_CHARS = 1500
@@ -118,23 +126,25 @@ def chat(message, history):
         yield ERROR_REPLY
         return
 
-    try:
-        stream = client.chat.completions.create(
-            model=MODEL_NAME,
-            messages=build_messages(message, history),
-            stream=True,
-            max_tokens=800,
-        )
+    messages = build_messages(message, history)
+    for model in [MODEL_NAME] + FALLBACK_MODELS:
         answer = ""
-        for chunk in stream:
-            if chunk.choices and chunk.choices[0].delta.content:
-                answer += chunk.choices[0].delta.content
-                yield answer
-        if not answer:
-            yield ERROR_REPLY
-    except Exception as error:  # network, rate limit, model unavailable...
-        print(f"OpenRouter error: {error!r}")
-        yield ERROR_REPLY
+        try:
+            stream = client.chat.completions.create(
+                model=model,
+                messages=messages,
+                stream=True,
+                max_tokens=800,
+            )
+            for chunk in stream:
+                if chunk.choices and chunk.choices[0].delta.content:
+                    answer += chunk.choices[0].delta.content
+                    yield answer
+        except Exception as error:  # network, rate limit, model unavailable...
+            print(f"OpenRouter error with {model}: {error!r}", flush=True)
+        if answer:
+            return
+    yield ERROR_REPLY
 
 
 demo = gr.ChatInterface(
@@ -154,7 +164,7 @@ demo = gr.ChatInterface(
 
 if __name__ == "__main__":
     if client is None:
-        print("Warning: OPENROUTER_API_KEY is not set; the bot will only return an error message.")
+        print("Warning: OPENROUTER_API_KEY is not set; the bot will only return an error message.", flush=True)
     # Render (and most hosts) give the port in $PORT and need 0.0.0.0.
     demo.launch(
         server_name=os.getenv("HOST", "127.0.0.1" if not os.getenv("PORT") else "0.0.0.0"),
