@@ -11,6 +11,8 @@ LinkedIn   : linkedin.com/in/abdellah-el-hassani-84b918245
 Portfolio  : https://elhassani212.github.io
 GitHub     : https://github.com/ELHASSANI212
 Location   : Versailles, France (78)
+Background : I'm from Agadir, Morocco. I moved to France in 2023 for
+             engineering school (IMT Atlantique, Brest).
 
 Looking for:
   - A permanent job (CDI) as an AI / GenAI / LLM engineer in France, or
